@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summit Hero</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Myriad Pro', 'Segoe UI', sans-serif;
+    background: #00444D;
+    padding: 24px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Topography pattern overlay — subtle SVG background */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200' opacity='0.07'%3E%3Cpath d='M-20 80 Q60 40 140 80 Q220 120 300 80 Q380 40 460 80 Q540 120 620 80' stroke='%2357B6B2' stroke-width='1.5' fill='none'/%3E%3Cpath d='M-20 100 Q60 60 140 100 Q220 140 300 100 Q380 60 460 100 Q540 140 620 100' stroke='%2357B6B2' stroke-width='1.5' fill='none'/%3E%3Cpath d='M-20 120 Q60 80 140 120 Q220 160 300 120 Q380 80 460 120 Q540 160 620 120' stroke='%2357B6B2' stroke-width='1.5' fill='none'/%3E%3Cpath d='M-20 60 Q80 20 160 60 Q240 100 320 60 Q400 20 480 60 Q560 100 640 60' stroke='%2357B6B2' stroke-width='1' fill='none'/%3E%3Cpath d='M-20 140 Q80 100 160 140 Q240 180 320 140 Q400 100 480 140 Q560 180 640 140' stroke='%2357B6B2' stroke-width='1' fill='none'/%3E%3Cpath d='M-20 40 Q100 10 180 50 Q260 90 340 50 Q420 10 500 50 Q580 90 660 50' stroke='%2357B6B2' stroke-width='0.8' fill='none'/%3E%3Cpath d='M-20 160 Q100 130 180 160 Q260 190 340 160 Q420 130 500 160 Q580 190 660 160' stroke='%2357B6B2' stroke-width='0.8' fill='none'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 600px 200px;
+    pointer-events: none;
+  }
+
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .eyebrow {
+    font-family: 'Minion Pro', Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #57B6B2;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .hero-left h1 {
+    font-family: 'Myriad Pro', 'Segoe UI', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-left .sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.68);
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  .tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+
+  .tag-teal  {
+    background: rgba(87,182,178,0.2);
+    border: 1px solid rgba(87,182,178,0.5);
+    color: #a8e0de;
+  }
+  .tag-gold  {
+    background: rgba(245,168,0,0.15);
+    border: 1px solid rgba(245,168,0,0.4);
+    color: #f5c84a;
+  }
+  .tag-rust  {
+    background: rgba(193,83,27,0.2);
+    border: 1px solid rgba(193,83,27,0.45);
+    color: #e8916a;
+  }
+
+  .countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .cd-label {
+    font-family: 'Minion Pro', Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .boxes {
+    display: flex;
+    gap: 8px;
+  }
+
+  .box {
+    background: rgba(87,182,178,0.12);
+    border: 1px solid rgba(87,182,178,0.3);
+    border-radius: 6px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 60px;
+  }
+
+  .num {
+    font-size: 26px;
+    font-weight: 700;
+    color: #57B6B2;
+    display: block;
+    line-height: 1.1;
+  }
+
+  .unit {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    display: block;
+    margin-top: 3px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">Partners Worldwide</div>
+      <h1>Global Summit 2027</h1>
+      <div class="sub">Lake Naivasha, Kenya &nbsp;·&nbsp; Feb 23–25, 2027</div>
+      <div class="tags">
+        <span class="tag tag-gold">Planning in progress</span>
+        <span class="tag tag-teal">Venue confirmed</span>
+        <span class="tag tag-rust">Subteams active</span>
+      </div>
+    </div>
+    <div class="countdown">
+      <div class="cd-label">Until the summit</div>
+      <div class="boxes">
+        <div class="box"><span class="num" id="mo">--</span><span class="unit">months</span></div>
+        <div class="box"><span class="num" id="dy">--</span><span class="unit">days</span></div>
+        <div class="box"><span class="num" id="hr">--</span><span class="unit">hours</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function update() {
+      var target = new Date('2027-02-23T00:00:00');
+      var now = new Date();
+      var diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('mo').textContent = '0';
+        document.getElementById('dy').textContent = '0';
+        document.getElementById('hr').textContent = '0';
+        return;
+      }
+      var totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var months = Math.floor(totalDays / 30);
+      var days = totalDays % 30;
+      var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById('mo').textContent = months;
+      document.getElementById('dy').textContent = days;
+      document.getElementById('hr').textContent = hours;
+    }
+    update();
+    setInterval(update, 60000);
+  </script>
+</body>
+</html>
